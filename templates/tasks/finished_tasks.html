@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Выполненные задачи{% endblock %}
+
+{% block content %}
+
+<h1>Выполненные задачи</h1>
+
+<br>
+
+{% for task in tasks %}
+
+<div style="
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+">
+
+    <div style="display: flex; align-items: center; gap: 15px;">
+
+        <!-- ИНФОРМАЦИЯ -->
+        <div>
+
+            <h3 style="margin-bottom: 8px;">
+                {{ task.content }}
+            </h3>
+
+            <p>
+                Категория:
+                {% if task.category %}
+                    {{ task.category.name }}
+                {% else %}
+                    Без категории
+                {% endif %}
+            </p>
+
+            {% if task.finished_date %}
+                <p>
+                    Выполнено: {{ task.finished_date }}
+                </p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- КНОПКИ -->
+    <div style="display: flex; gap: 10px;">
+
+        <a href="{% url 'delete_task' task.id %}"
+           style="
+           background: #e74c3c;
+           color: white;
+           padding: 8px 14px;
+           border-radius: 8px;
+           text-decoration: none;
+        ">
+            Удалить
+        </a>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<p>Задач пока нет.</p>
+
+{% endfor %}
+
+{% endblock %} 

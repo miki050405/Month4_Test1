@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Невыполненные задачи{% endblock %}
+
+{% block content %}
+
+<h1>Невыполненные задачи</h1>
+
+<br>
+
+{% for task in tasks %}
+
+<div style="
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+">
+
+    <div style="display: flex; align-items: center; gap: 15px;">
+
+        <!-- ЧЕКБОКС -->
+        <form action="{% url 'finish_task' task.id %}" method="post">
+            {% csrf_token %}
+
+            <input
+                type="checkbox"
+                style="width: 20px; height: 20px; cursor: pointer;"
+                {% if task.is_finished %}checked{% endif %}
+                onchange="this.form.submit()"
+            >
+        </form>
+
+        <!-- ИНФОРМАЦИЯ -->
+        <div>
+
+            <h3 style="margin-bottom: 8px;">
+                {{ task.content }}
+            </h3>
+
+            <p>
+                Категория:
+                {% if task.category %}
+                    {{ task.category.name }}
+                {% else %}
+                    Без категории
+                {% endif %}
+            </p>
+
+            {% if task.finished_date %}
+                <p>
+                    Выполнено: {{ task.finished_date }}
+                </p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- КНОПКИ -->
+    <div style="display: flex; gap: 10px;">
+
+        <a href="{% url 'edit_task' task.id %}"
+           style="
+           background: #3498db;
+           color: white;
+           padding: 8px 14px;
+           border-radius: 8px;
+           text-decoration: none;
+        ">
+            Редактировать
+        </a>
+
+        <a href="{% url 'delete_task' task.id %}"
+           style="
+           background: #e74c3c;
+           color: white;
+           padding: 8px 14px;
+           border-radius: 8px;
+           text-decoration: none;
+        ">
+            Удалить
+        </a>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<p>Задач пока нет.</p>
+
+{% endfor %}
+
+{% endblock %}

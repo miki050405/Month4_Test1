@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Изменить задачу{% endblock %}
+
+{% block content %}
+
+<h1>Изменить задачу</h1>
+
+<br>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <div style="margin-bottom: 15px;">
+
+        <label>Задача</label>
+
+        <br><br>
+
+        <textarea
+            name="content"
+            rows="4"
+            style="
+                width: 100%;
+                padding: 10px;
+                border-radius: 10px;
+                border: 1px solid #ccc;
+            "
+        >{{ task.content }}</textarea>
+
+    </div>
+
+    <div style="margin-bottom: 20px;">
+
+        <label>Категория</label>
+
+        <br><br>
+
+        <select
+            name="category"
+            style="
+                width: 100%;
+                padding: 10px;
+                border-radius: 10px;
+                border: 1px solid #ccc;
+            "
+        >
+
+            <option value="">---------</option>
+
+            {% for category in categories %}
+                <option
+                    value="{{ category.id }}"
+
+                    {% if task.category and task.category.id == category.id %}
+                        selected
+                    {% endif %}
+                >
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <button
+        type="submit"
+        style="
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+        "
+    >
+        Сохранить
+    </button>
+
+</form>
+
+{% endblock %} 
